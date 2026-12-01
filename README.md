@@ -1,6 +1,32 @@
+# 2D mapping
+
 [English](README.md) | [简体中文](README_zh.md)
 
-# 2D mapping
+## Node interfaces and wiring
+
+Manage mapping through Dora commands and report request status. The ROS 2 backend handles scan, transform and map data; the command caller can request a map save.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `mapping` | `tick`, `finish`, `policy_command` | `status` | caller / timer | caller |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`mapping`)
+
+Port definitions · [interfaces.md](docs/interfaces.md) · [config.py](src/mapping/config.py) · [node.py](src/mapping/node.py)
+
+Example connections
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `mapping/policy_command`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/mapping/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 

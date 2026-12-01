@@ -1,6 +1,32 @@
-[English](README.md) | 简体中文
-
 # 二维建图
+
+[English](README.md) | [简体中文](README_zh.md)
+
+## 节点接口与接线
+
+通过 Dora 命令管理建图任务并回传请求状态。扫描、坐标变换与地图数据由 ROS 2 后端交换，调用方可请求保存地图。
+
+| 运行入口 | 输入 | 输出 | 常见上游类型 | 常见下游类型 |
+| --- | --- | --- | --- | --- |
+| `mapping` | `tick`, `finish`, `policy_command` | `status` | 调用方 / 定时器 | 调用方 |
+
+命令定义 · [pyproject.toml](pyproject.toml) (`mapping`)
+
+端口定义 · [interfaces.md](docs/interfaces.md) · [config.py](src/mapping/config.py) · [node.py](src/mapping/node.py)
+
+示例接线
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `mapping/policy_command`
+
+### Endpoint 注册与 Tool 映射
+
+本仓节点通过 Dora 端口接入，未注册 Forge ToolEndpoint。
+
+### 版本适用范围
+
+| 分支 | 运行环境 | 对应版本源码 |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [接口实现](src/mapping/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
